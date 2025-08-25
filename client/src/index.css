@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(248, 50%, 98%);
+  --foreground: hsl(231, 29%, 11%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(231, 29%, 11%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(231, 29%, 11%);
+  --primary: hsl(215, 84%, 56%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(215, 25%, 94%);
+  --secondary-foreground: hsl(215, 25%, 20%);
+  --muted: hsl(215, 25%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --accent: hsl(159, 60%, 46%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(356, 91%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(215, 25%, 89%);
+  --input: hsl(215, 25%, 96%);
+  --ring: hsl(215, 84%, 56%);
+  --chart-1: hsl(215, 84%, 56%);
+  --chart-2: hsl(159, 60%, 46%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(215, 25%, 97%);
+  --sidebar-foreground: hsl(231, 29%, 11%);
+  --sidebar-primary: hsl(215, 84%, 56%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(215, 25%, 92%);
+  --sidebar-accent-foreground: hsl(215, 84%, 56%);
+  --sidebar-border: hsl(215, 25%, 90%);
+  --sidebar-ring: hsl(215, 84%, 56%);
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(215, 25%, 27%, 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(215, 25%, 27%, 0.06), 0px 1px 3px 0px hsl(215, 25%, 27%, 0.10);
+  --shadow-sm: 0px 1px 2px 0px hsl(215, 25%, 27%, 0.06), 0px 1px 3px 0px hsl(215, 25%, 27%, 0.10);
+  --shadow: 0px 1px 2px 0px hsl(215, 25%, 27%, 0.06), 0px 1px 3px 0px hsl(215, 25%, 27%, 0.10);
+  --shadow-md: 0px 2px 4px -2px hsl(215, 25%, 27%, 0.06), 0px 4px 8px -2px hsl(215, 25%, 27%, 0.10);
+  --shadow-lg: 0px 4px 6px -2px hsl(215, 25%, 27%, 0.05), 0px 10px 15px -3px hsl(215, 25%, 27%, 0.10);
+  --shadow-xl: 0px 8px 10px -3px hsl(215, 25%, 27%, 0.04), 0px 20px 25px -5px hsl(215, 25%, 27%, 0.10);
+  --shadow-2xl: 0px 25px 50px -12px hsl(215, 25%, 27%, 0.25);
+}
+
+.dark {
+  --background: hsl(231, 29%, 4%);
+  --foreground: hsl(215, 25%, 91%);
+  --card: hsl(231, 29%, 8%);
+  --card-foreground: hsl(215, 25%, 91%);
+  --popover: hsl(231, 29%, 8%);
+  --popover-foreground: hsl(215, 25%, 91%);
+  --primary: hsl(215, 84%, 56%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(231, 29%, 12%);
+  --secondary-foreground: hsl(215, 25%, 80%);
+  --muted: hsl(231, 29%, 10%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --accent: hsl(159, 60%, 46%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(356, 91%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(231, 29%, 15%);
+  --input: hsl(231, 29%, 15%);
+  --ring: hsl(215, 84%, 56%);
+  --chart-1: hsl(215, 84%, 56%);
+  --chart-2: hsl(159, 60%, 46%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(231, 29%, 8%);
+  --sidebar-foreground: hsl(215, 25%, 85%);
+  --sidebar-primary: hsl(215, 84%, 56%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(231, 29%, 15%);
+  --sidebar-accent-foreground: hsl(215, 84%, 56%);
+  --sidebar-border: hsl(231, 29%, 18%);
+  --sidebar-ring: hsl(215, 84%, 56%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer utilities {
+  .text-primary-custom {
+    color: hsl(215, 84%, 56%);
+  }
+  
+  .bg-primary-custom {
+    background-color: hsl(215, 84%, 56%);
+  }
+  
+  .hover\:bg-primary-custom:hover {
+    background-color: hsl(215, 85%, 49%);
+  }
+  
+  .bg-accent-custom {
+    background-color: hsl(159, 60%, 46%);
+  }
+  
+  .text-accent-custom {
+    color: hsl(159, 60%, 46%);
+  }
+  
+  .bg-gray-custom-50 {
+    background-color: hsl(248, 50%, 98%);
+  }
+  
+  .bg-gray-custom-100 {
+    background-color: hsl(215, 25%, 96%);
+  }
+  
+  .bg-gray-custom-200 {
+    background-color: hsl(215, 25%, 89%);
+  }
+  
+  .text-gray-custom-400 {
+    color: hsl(215, 16%, 65%);
+  }
+  
+  .text-gray-custom-600 {
+    color: hsl(215, 16%, 47%);
+  }
+  
+  .text-gray-custom-800 {
+    color: hsl(231, 29%, 20%);
+  }
+}
